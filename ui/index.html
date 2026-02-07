@@ -1,0 +1,20 @@
+<h2>PS-8 IT Monitor</h2>
+<button onclick="send()">Send Test Event</button>
+<pre id="out"></pre>
+
+<script>
+  function send() {
+    fetch("http://localhost:8000/event", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        user: "rahul",
+        action: "access_payroll",
+        time: "02:00",
+        cpu: 92,
+      }),
+    })
+      .then((r) => r.json())
+      .then((d) => (out.innerText = JSON.stringify(d, null, 2)));
+  }
+</script>

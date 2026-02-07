@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+node_modules/
+dist/
+build/
+.vscode/
+.idea/
+*.log
+docker-data/
+postgres-data/
+models/

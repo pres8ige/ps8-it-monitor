@@ -1,0 +1,30 @@
+services:
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+
+  llm:
+    image: docker/model-runner:latest
+    ports:
+      - "8001:8000"
+    volumes:
+      - ~/.docker/models:/models
+    environment:
+      - MODEL=ai/gemma3n:latest
+
+  db:
+    image: postgres
+    environment:
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: monitor
+
+  ui:
+    image: nginx
+    volumes:
+      - ./ui:/usr/share/nginx/html
+    ports:
+      - "3000:80"

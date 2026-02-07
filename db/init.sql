@@ -1,0 +1,5 @@
+CREATE TABLE alerts(
+    id SERIAL PRIMARY KEY,
+    message TEXT,
+    time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
